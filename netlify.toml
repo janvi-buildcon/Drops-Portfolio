@@ -1,0 +1,23 @@
+# Netlify build and deploy configuration for the DROPS website (Next.js 16, App Router).
+# Docs: https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  # Install from the lockfile so the deploy matches what was tested locally.
+  command = "npm ci && npm run build"
+
+  # Next.js writes its production output to .next. Netlify's Next.js runtime
+  # reads it and serves pages, API routes and static assets from there.
+  publish = ".next"
+
+[build.environment]
+  # Next.js 16 needs Node 20.9 or newer. Node 22 is the current LTS line.
+  NODE_VERSION = "22"
+
+  # Skip Next.js telemetry during builds.
+  NEXT_TELEMETRY_DISABLED = "1"
+
+  # Public site settings from .env.example. They are not secrets, so they can be
+  # set here or per deploy in the Netlify UI (Site configuration → Environment variables).
+  # NEXT_PUBLIC_SITE_URL = "https://dropswaterproofing.in"
+  # NEXT_PUBLIC_WHATSAPP_NUMBER = "919726551165"
+  # NEXT_PUBLIC_MAP_EMBED_URL = ""
